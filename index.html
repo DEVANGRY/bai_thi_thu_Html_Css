@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>ReactJS - Thư viện JavaScript hiện đại</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                line-height: 1.6;
+                color: #333;
+            }
+
+            header {
+                background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+                padding: 15px 0;
+                position: fixed;
+                top: 0;
+                width: 100vw;
+                z-index: 1000;
+                text-align: center;
+            }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                padding: 10px 20px;
+                display: inline-block;
+                font-weight: 500;
+                transition: all 0.3s;
+            }
+
+            nav a:hover {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 5px;
+                text-decoration: underline;
+            }
+            .hero {
+                background: linear-gradient(135deg, #3a5a7a 0%, #4a6b8a 100%);
+                color: white;
+                text-align: center;
+                padding: 120px 20px;
+            }
+
+            .hero h1 {
+                font-size: 3em;
+                margin-bottom: 20px;
+                font-weight: 700;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 1.3em;
+                margin-bottom: 40px;
+                opacity: 0.95;
+            }
+
+            .hero-buttons {
+                margin-top: 30px;
+            }
+
+            .btn {
+                display: inline-block;
+                padding: 15px 40px;
+                margin: 0 10px;
+                text-decoration: none;
+                border-radius: 5px;
+                font-weight: 600;
+                transition: all 0.3s;
+                border: 2px solid transparent;
+            }
+
+            .btn-primary {
+                background: #3498db;
+                color: white;
+            }
+
+            .btn-primary:hover {
+                background: #2980b9;
+                transform: translateY(-20px);
+            }
+
+            .btn-secondary {
+                background: transparent;
+                color: white;
+                border: 2px solid white;
+            }
+
+            .btn-secondary:hover {
+                background: rgba(255, 255, 255, 0.1);
+                transform: translateY(20px);
+            }
+
+            .introduction {
+                padding: 80px 20px;
+                background: #f8f9fa;
+            }
+
+            .intro-container {
+                width: 90%;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .intro-header {
+                text-align: left;
+                margin-bottom: 50px;
+            }
+
+            .intro-header img {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 20px;
+            }
+
+            .intro-header h2 {
+                color: #3498db;
+                font-size: 2.5em;
+                margin-bottom: 15px;
+            }
+
+            .intro-content {
+                position: relative;
+            }
+
+            .intro-info {
+                margin-bottom: 30px;
+            }
+
+            .info-item {
+                margin-bottom: 25px;
+                padding-left: 50px;
+                position: relative;
+            }
+
+            .info-item::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 5px;
+                width: 35px;
+                height: 35px;
+                background: #3498db;
+                border-radius: 50%;
+            }
+
+            .info-item h3 {
+                color: #3498db;
+                font-size: 1.2em;
+                margin-bottom: 8px;
+            }
+
+            .info-item p {
+                color: #666;
+                line-height: 1.8;
+            }
+
+            .intro-description {
+                background: white;
+                padding: 30px;
+                border-radius: 8px;
+                margin-top: 30px;
+            }
+
+            .gallery {
+                padding: 80px 20px;
+                background: white;
+            }
+
+            .gallery-container {
+                width: 90%;
+                max-width: 1200px;
+                margin: 0 auto;
+                text-align: center;
+            }
+
+            .gallery h2 {
+                font-size: 2.5em;
+                margin-bottom: 50px;
+                color: #2c3e50;
+            }
+
+            .gallery-grid {
+                width: 100%;
+                margin: 0 auto;
+            }
+
+            .gallery-grid table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .gallery-grid td {
+                padding: 10px;
+                width: 20%;
+            }
+
+            .gallery-grid img {
+                width: 100%;
+                height: 280px;
+                object-fit: cover;
+                border-radius: 8px;
+                transition: transform 0.3s;
+            }
+
+            .gallery-grid img:hover {
+                transform: scale(1.15);
+            }
+
+            .features {
+                padding: 80px 20px;
+                background: #f8f9fa;
+            }
+
+            .features-container {
+                width: 90%;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .features h2 {
+                text-align: center;
+                font-size: 2.5em;
+                margin-bottom: 60px;
+                color: #2c3e50;
+            }
+
+            .features-list {
+                width: 100%;
+            }
+
+            .feature-item {
+                background: white;
+                padding: 40px;
+                margin-bottom: 30px;
+                border-radius: 8px;
+                position: relative;
+                min-height: 140px;
+                transition: all 0.5s ease;
+                border: 1px solid rgb(1, 225, 255);
+            }
+
+            .feature-icon {
+                position: absolute;
+                right: 30px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 60px;
+                height: 60px;
+                font-size: 40px;
+            }
+
+            .feature-item h3 {
+                font-size: 1.5em;
+                margin-bottom: 10px;
+                color: #2c3e50;
+            }
+
+            .feature-item p {
+                color: #666;
+                line-height: 1.8;
+            }
+
+            .feature-item:hover {
+                transform: translateX(-40px);
+            }
+
+            .benefits {
+                padding: 80px 20px;
+                background: white;
+            }
+
+            .benefits-container {
+                width: 90%;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .benefits-header {
+                text-align: left;
+                margin-bottom: 40px;
+            }
+
+            .benefits-header h2 {
+                color: #e74c3c;
+                font-size: 2.2em;
+                margin-bottom: 20px;
+            }
+
+            .benefits-header p {
+                background: #fff3cd;
+                padding: 15px 20px;
+                border-left: 4px solid #ffc107;
+                font-size: 1.1em;
+                color: #856404;
+            }
+
+            .benefits-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 30px;
+            }
+
+            .benefits-table thead {
+                background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+                color: white;
+            }
+
+            .benefits-table th {
+                padding: 18px;
+                text-align: left;
+                font-size: 1.1em;
+                font-weight: 600;
+            }
+
+            .benefits-table td {
+                padding: 18px;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .benefits-table tbody tr {
+                background: white;
+                transition: background 0.3s;
+            }
+
+            .benefits-table tbody tr:nth-child(even) {
+                background: #f8f9fa;
+            }
+
+            .benefits-table tbody tr:hover {
+                background: #fff3f3;
+            }
+
+            .contact {
+                padding: 80px 20px;
+                background: #f8f9fa;
+            }
+
+            .contact-container {
+                width: 90%;
+                max-width: 700px;
+                margin: 0 auto;
+                background: white;
+                padding: 50px;
+                border-radius: 8px;
+            }
+
+            .contact h2 {
+                text-align: center;
+                font-size: 2.5em;
+                margin-bottom: 40px;
+                color: #2c3e50;
+            }
+
+            .form-group {
+                margin-bottom: 25px;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+                color: #2c3e50;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                width: 100%;
+                padding: 12px 15px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                font-size: 1em;
+                font-family: inherit;
+            }
+
+            .form-group input:focus,
+            .form-group select:focus,
+            .form-group textarea:focus {
+                outline: none;
+                border-color: #3498db;
+            }
+
+            .form-group textarea {
+                resize: vertical;
+                min-height: 120px;
+            }
+
+            .radio-group,
+            .checkbox-group {
+                margin-top: 10px;
+            }
+
+            .radio-group label,
+            .checkbox-group label {
+                display: block;
+                margin-bottom: 10px;
+                font-weight: normal;
+                cursor: pointer;
+            }
+
+            .radio-group input,
+            .checkbox-group input {
+                width: auto;
+                margin-right: 8px;
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 15px;
+                background: #e74c3c;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                font-size: 1.2em;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+
+            .submit-btn:hover {
+                background: #c0392b;
+                transform: translateY(-2px);
+            }
+
+            footer {
+                background: #2c3e50;
+                color: white;
+                padding: 40px 20px;
+                text-align: center;
+            }
+
+            .footer-container {
+                width: 90%;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .footer-content {
+                margin-bottom: 20px;
+            }
+
+            .footer-content h3 {
+                margin-bottom: 15px;
+                font-size: 1.5em;
+            }
+
+            .footer-content p {
+                opacity: 0.8;
+                line-height: 1.8;
+            }
+
+            .footer-bottom {
+                padding-top: 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a href="#home">Trang chủ</a>
+                <a href="#about">Giới thiệu</a>
+                <a href="#features">Tính năng</a>
+                <a href="#contact" id="diff_ancho">Liên hệ</a>
+            </nav>
+        </header>
+
+        <section class="hero" id="home">
+            <h1>
+                ReactJS - Thư viện JavaScript hiện đại<br />Xây dựng giao diện
+                mạnh mẽ
+            </h1>
+            <p>
+                Khám phá sức mạnh của ReactJS với kiến trúc component-based và
+                virtual DOM hiệu quả
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Bắt đầu ngay</a>
+                <a href="#about" class="btn btn-secondary">Tìm hiểu thêm</a>
+            </div>
+        </section>
+
+        <section class="introduction" id="about">
+            <div class="intro-container">
+                <div class="intro-header">
+                    <h2>Giới Thiệu về ReactJS</h2>
+                </div>
+
+                <div class="intro-content">
+                    <div class="intro-info">
+                        <div class="info-item">
+                            <h3>Giờ làm việc:</h3>
+                            <p>8:00 - 22:00 (Tất cả các ngày trong tuần)</p>
+                        </div>
+
+                        <div class="info-item">
+                            <h3>Phạm vi hỗ trợ:</h3>
+                            <p style="text-decoration: line-through">
+                                Toàn quốc - Hỗ trợ học tập trực tuyến
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="intro-description">
+                        <p>
+                            ReactJS là thư viện JavaScript mã nguồn mở được phát
+                            triển bởi Facebook, chuyên dùng để xây dựng giao
+                            diện người dùng tương tác cao. Với kiến trúc
+                            component-based, ReactJS giúp lập trình viên tạo ra
+                            các ứng dụng web phức tạp một cách dễ dàng và hiệu
+                            quả. ReactJS sử dụng Virtual DOM để tối ưu hiệu
+                            năng, cho phép cập nhật giao diện nhanh chóng và
+                            mượt mà mà không cần reload toàn bộ trang web.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery">
+            <div class="gallery-container">
+                <h2>Các dự án sử dụng ReactJS</h2>
+                <div class="gallery-grid">
+                    <table>
+                        <tr>
+                            <td>
+                                <img
+                                    src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=300&fit=crop"
+                                    alt="React Project 1"
+                                />
+                            </td>
+                            <td>
+                                <img
+                                    src="https://images.unsplash.com/photo-1593720213428-28a5b9e94613?w=400&h=300&fit=crop"
+                                    alt="React Project 2"
+                                />
+                            </td>
+                            <td>
+                                <img
+                                    src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=300&fit=crop"
+                                    alt="React Project 3"
+                                />
+                            </td>
+                            <td>
+                                <img
+                                    src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop"
+                                    alt="React Project 4"
+                                />
+                            </td>
+                            <td>
+                                <img
+                                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=300&fit=crop"
+                                    alt="React Project 5"
+                                />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features" id="features">
+            <div class="features-container">
+                <h2>Tính năng nổi bật của ReactJS</h2>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">🔧</div>
+                        <h3>Component-Based Architecture</h3>
+                        <p>
+                            Xây dựng ứng dụng từ các component độc lập, có thể
+                            tái sử dụng. Mỗi component quản lý state riêng và
+                            kết hợp lại tạo thành giao diện phức tạp.
+                        </p>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🔨</div>
+                        <h3>Virtual DOM</h3>
+                        <p>
+                            Sử dụng Virtual DOM để tối ưu hiệu năng. React chỉ
+                            cập nhật những phần thay đổi thực sự trên giao diện,
+                            giúp ứng dụng chạy nhanh hơn.
+                        </p>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🎨</div>
+                        <h3>JSX Syntax</h3>
+                        <p>
+                            Cú pháp JSX cho phép viết HTML trong JavaScript một
+                            cách tự nhiên, dễ đọc và dễ bảo trì code hơn.
+                        </p>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">⚙️</div>
+                        <h3>One-Way Data Binding</h3>
+                        <p>
+                            Luồng dữ liệu một chiều giúp code dễ debug và kiểm
+                            soát. Dữ liệu truyền từ component cha xuống
+                            component con thông qua props.
+                        </p>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Rich Ecosystem</h3>
+                        <p>
+                            Hệ sinh thái phong phú với hàng ngàn thư viện hỗ trợ
+                            như Redux, React Router, Material-UI giúp phát triển
+                            ứng dụng nhanh chóng.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="contact-container">
+                <h2>Đăng ký học ReactJS</h2>
+
+                <form>
+                    <div class="form-group">
+                        <label>Họ tên:</label>
+                        <input
+                            type="text"
+                            placeholder="Nhập tên của bạn"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input
+                            type="email"
+                            placeholder="email@example.com"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phiên bản phổ bạn thích:</label>
+                        <div class="radio-group">
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="version"
+                                    value="class"
+                                />
+                                Class Component (truyền thống)</label
+                            >
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="version"
+                                    value="hooks"
+                                    checked
+                                />
+                                Functional Component với Hooks (hiện đại)</label
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mức độ học vấn:</label>
+                        <select>
+                            <option>Trung bình</option>
+                            <option>Trung cấp</option>
+                            <option>Cao đẳng</option>
+                            <option selected>Đại học</option>
+                            <option>Sau đại học</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Framework/Library quan tâm (chọn nhiều):</label>
+                        <div class="checkbox-group">
+                            <label
+                                ><input type="checkbox" value="redux" /> Redux -
+                                Quản lý state</label
+                            >
+                            <label
+                                ><input
+                                    type="checkbox"
+                                    value="router"
+                                    checked
+                                />
+                                React Router - Điều hướng</label
+                            >
+                            <label
+                                ><input type="checkbox" value="materialui" />
+                                Material-UI - Thư viện UI</label
+                            >
+                            <label
+                                ><input
+                                    type="checkbox"
+                                    value="nextjs"
+                                    checked
+                                />
+                                Next.js - Framework SSR</label
+                            >
+                            <label
+                                ><input type="checkbox" value="typescript" />
+                                TypeScript - Typed JavaScript</label
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ý kiến hoặc góp ý của bạn:</label>
+                        <textarea
+                            placeholder="Bạn nghĩ sao về ReactJS?"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Gửi Đăng Ký
+                    </button>
+                </form>
+            </div>
+        </section>
+        <section class="benefits">
+            <div class="benefits-container">
+                <div class="benefits-header">
+                    <h2>Lợi ích khi học ReactJS</h2>
+                    <p>
+                        ⚡ ReactJS là công nghệ quan trọng nhất để trở thành
+                        Front-end Developer chuyên nghiệp!
+                    </p>
+                </div>
+
+                <table class="benefits-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Lợi ích</th>
+                            <th>Mô tả chi tiết</th>
+                            <th>Ứng dụng thực tế</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Hiệu năng cao</td>
+                            <td>Virtual DOM và reconciliation algorithm</td>
+                            <td>Ứng dụng web tương tác mượt mà</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Dễ học, dễ sử dụng</td>
+                            <td>Cú pháp đơn giản, tài liệu phong phú</td>
+                            <td>Tiết kiệm thời gian phát triển</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Component tái sử dụng</td>
+                            <td>Xây dựng UI từ các component độc lập</td>
+                            <td>Code sạch, dễ bảo trì và mở rộng</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Cộng đồng lớn mạnh</td>
+                            <td>Hàng triệu developer trên toàn thế giới</td>
+                            <td>Dễ tìm giải pháp và hỗ trợ</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>React Native</td>
+                            <td>Phát triển app mobile với cùng kiến thức</td>
+                            <td>Một kỹ năng, nhiều nền tảng</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Cơ hội việc làm cao</td>
+                            <td>Nhu cầu tuyển dụng lớn, lương cao</td>
+                            <td>Định hướng nghề nghiệp rõ ràng</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer>
+            <div class="footer-container">
+                <div class="footer-content">
+                    <h3>ReactJS Learning Platform</h3>
+                    <p>
+                        Nền tảng học ReactJS toàn diện với giáo trình từ cơ bản
+                        đến nâng cao
+                    </p>
+                    <p>
+                        Liên hệ: contact@reactjs-learn.com | Hotline: 1900-xxxx
+                    </p>
+                </div>
+                <div class="footer-bottom">
+                    <p>
+                        &copy; 2026 ReactJS Learning Platform. All rights
+                        reserved.
+                    </p>
+                </div>
+            </div>
+        </footer>
+        <script>
+            document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+            document.addEventListener("selectstart", (e) => e.preventDefault());
+
+            document.addEventListener("dragstart", (e) => e.preventDefault());
+
+            document.addEventListener("keydown", (e) => {
+                const k = e.key.toLowerCase();
+
+                if (e.key === "F12") e.preventDefault();
+
+                if (
+                    e.ctrlKey &&
+                    e.shiftKey &&
+                    (k === "i" || k === "j" || k === "c")
+                )
+                    e.preventDefault();
+
+                if (e.ctrlKey && k === "u") e.preventDefault();
+
+                if (e.metaKey && e.altKey && k === "i") e.preventDefault();
+
+                if (e.metaKey && e.altKey && k === "c") e.preventDefault();
+
+                if (e.metaKey && e.shiftKey && k === "i") e.preventDefault();
+            });
+        </script>
+    </body>
+</html>
